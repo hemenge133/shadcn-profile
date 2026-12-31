@@ -37,7 +37,7 @@ const experience: ExperienceItem[] = [
 ];
 const location = 'Seattle, Washington';
 const personalBio =
-  'I am a Seattle-based software engineer with over four years of experience across backend engineering, distributed systems, and machine learning. My work spans production data streaming, infrastructure automation, and AI-assisted tooling. In my independent project Vera, I built a distributed inference pipeline that generated approximately 32 million Wikipedia embeddings on two commodity PCs. My focus is building reliable, scalable software and infrastructure for AI systems.';
+  'I am a Seattle-based software engineer with over four years of experience across backend engineering, distributed systems, and machine learning. My work spans production data streaming, infrastructure automation, and AI-assisted tooling. My focus is building reliable, scalable software and infrastructure for AI systems.';
 
 const About = () => {
   return (
