@@ -6,17 +6,41 @@ import { motion } from 'motion/react';
 interface ExperienceItem {
   role: string;
   company: string;
-  period: string;
+  period: React.ReactNode;
   blurb?: string; // Added optional blurb field
 }
 
-// Pull existing data (can be refined)
+function CurrentRolePeriod({ start }: { start: Date }) {
+  const [months, setMonths] = React.useState<number | null>(null);
+
+  React.useEffect(() => {
+    let timer: number;
+
+    const update = () => {
+      const now = new Date();
+      const elapsed =
+        (now.getFullYear() - start.getFullYear()) * 12 + now.getMonth() - start.getMonth();
+      setMonths(Math.max(0, elapsed - (now.getDate() < start.getDate() ? 1 : 0)));
+
+      // Refresh at local midnight, including across daylight saving changes.
+      const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      timer = window.setTimeout(update, midnight.getTime() - now.getTime());
+    };
+
+    update();
+    return () => window.clearTimeout(timer);
+  }, [start]);
+
+  const period = `${start.getFullYear()}-Present`;
+  return months === null ? period : `${period} (${months} ${months === 1 ? 'month' : 'months'})`;
+}
+
 const education = 'The University of Florida, B.Sc in Computer Engineering';
 const experience: ExperienceItem[] = [
   {
     role: 'Senior Associate Database Engineer',
     company: 'Salesforce',
-    period: '2024-Present', // Duration not applicable
+    period: <CurrentRolePeriod start={new Date(2024, 7, 5)} />, // August 5, 2024
     blurb:
       'Built observability and AI-assisted incident response tools, and automated PostgreSQL deployments using Python, Terraform, and Kubernetes to improve reliability and reduce manual operational work.',
   },
