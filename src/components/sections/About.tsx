@@ -17,7 +17,8 @@ const experience: ExperienceItem[] = [
     role: 'Senior Associate Database Engineer',
     company: 'Salesforce',
     period: '2024-Present', // Duration not applicable
-    blurb: '', // No details provided in resume snippet
+    blurb:
+      'Built observability and AI-assisted incident response tools, and automated PostgreSQL deployments using Python, Terraform, and Kubernetes to improve reliability and reduce manual operational work.',
   },
   {
     role: 'L4 Software Development Engineer',
@@ -35,9 +36,8 @@ const experience: ExperienceItem[] = [
   },
 ];
 const location = 'Seattle, Washington';
-// const totalExperience = "3 years"; // Commenting out as individual durations are now shown
 const personalBio =
-  'With 3 years of experience building robust backend systems (Java/Spring Boot, AWS, k8s), I have a strong foundation in creating scalable and reliable software. Based in Seattle, I am particularly passionate about the intersection of backend architecture and AI, actively exploring how machine learning (PyTorch, Pandas, Scikit-learn) can enhance system efficiency and unlock new capabilities. I thrive on tackling complex challenges and delivering elegant, high-performance solutions.';
+  'I am a Seattle-based software engineer with over four years of experience across backend engineering, distributed systems, and machine learning. My work spans production data streaming, infrastructure automation, and AI-assisted tooling. In my independent project Vera, I built a distributed inference pipeline that generated approximately 32 million Wikipedia embeddings on two commodity PCs. My focus is building reliable, scalable software and infrastructure for AI systems.';
 
 const About = () => {
   return (
